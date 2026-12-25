@@ -244,6 +244,7 @@ $('view').addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!
 const again=async()=>{if(!me()||busy||open||document.hidden)return;try{const o=JSON.stringify(S);await load();if(!open&&JSON.stringify(S)!==o)draw()}catch(e){}};
 document.addEventListener('visibilitychange',again);setInterval(again,60000);
 draw();load().catch(()=>toast('⟦Bağlanılamadı, interneti kontrol et.⟧')).finally(()=>{ready=true;if(me()?.r==='a')U.v='ekip';$('view').ui='';draw();bellAuto()});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 if(PU)navigator.serviceWorker.addEventListener('message',again);
 }
 </script></body></html>
