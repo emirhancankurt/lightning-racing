@@ -17,6 +17,7 @@ button{cursor:pointer;min-height:44px;border:0;background:none}
 .b{background:var(--btn);color:#fff;font-weight:700;border-radius:8px;padding:10px 18px}
 .g{background:var(--soft);font-weight:600;border-radius:8px;padding:10px 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bell{background:var(--soft);border-radius:8px;padding:14px 16px;margin-bottom:20px;display:grid;gap:10px;justify-items:start}.bell p{max-width:56ch}
 .help{color:var(--red);font-weight:600;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
 </style></head><body>
 <style>
@@ -57,7 +58,7 @@ section{margin-top:22px}
 .mem{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 </style>
-<main class="w"><div id="view"></div></main>
+<main class="w"><div id="bell"></div><div id="view"></div></main>
 <style>
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:880px;margin:auto}
@@ -150,11 +151,30 @@ const mem1=p=>`<div class="mem"><span><h3>${esc(p.n)}</h3><span class="m">${RN[p
 const LOGIN=n=>n?`<form id="login" data-n="1"><h2>Şifreni belirle</h2><p class="m">Kaptanından aldığın tek kullanımlık kodla şifreni kendin koyarsın.</p><label for="lu">Kullanıcı adı<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="lc">Kod<input id="lc" autocomplete="off" autocapitalize="characters" required></label><label for="lp">Yeni şifre (en az 8 karakter)<input id="lp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label><label for="l2">Yeni şifre tekrar<input id="l2" type="password" autocomplete="new-password" required></label><p class="err" id="le"></p><button class="b">Kaydet ve gir</button><button type="button" class="g" data-a="mode" data-i="">Şifrem var</button><a class="help" href="kilavuz.html">Nasıl kullanılır?</a></form>`
 :`<form id="login"><h2>Giriş yap</h2><label for="lu">Kullanıcı adı<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="lp">Şifre<input id="lp" type="password" autocomplete="current-password" required></label><p class="err" id="le"></p><button class="b">Giriş yap</button><button type="button" class="g" data-a="mode" data-i="1">İlk girişim ya da şifremi unuttum</button><a class="help" href="kilavuz.html">Nasıl kullanılır?</a></form>`;
 const IC={gorev:'<path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',onay:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',sira:'<path d="M4 20v-7h5v7M9.500 20V5h5v15M15 20v-10h5v10"/>',ekip:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/>'};
+// Bildirimler
+const PU='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,APPM=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let sub=null,hide=false,bellMsg='';try{hide=localStorage.getItem('bell')==='sonra'}catch(e){}
+const reg=()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready);
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function bellOn(test){const r=await reg();let s=await r.pushManager.getSubscription();
+ if(!s){const k=await rpc('push_key');s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))})}
+ await rpc('save_sub',{p_endpoint:s.endpoint,p_p256dh:b64(s.getKey('p256dh')),p_auth:b64(s.getKey('auth')),p_test:test});sub=s;bell()}
+async function bellOff(){const s=sub;sub=null;if(!s)return;try{await rpc('drop_sub',{p_endpoint:s.endpoint})}catch(e){}try{await s.unsubscribe()}catch(e){}}
+const bellAuto=()=>{if(PU&&me()&&Notification.permission==='granted'&&!hide)bellOn(false).catch(()=>{})};
+function bell(){let h='';const set=U.v==='ekip'&&!U.dep;if(me()&&!(hide&&!set)){
+ const t=(p,b='')=>`<div class="bell"><p>${p}</p>${b?`<div class="act">${b}</div>`:''}</div>`,later=set?'':'<button class="g" data-a="bell0">Şimdi değil</button>';
+ if(sub){if(set)h=t('Bu cihazda bildirimler açık.','<button class="g" data-a="bell2">Deneme bildirimi gönder</button><button class="g" data-a="bell3">Kapat</button>')}
+ else if(!PU&&IOS&&!APPM)h=t('Görev gelince iPhone’una haber gelsin mi? Önce Safari’de Paylaş’a bas, <b>Ana Ekrana Ekle</b>’yi seç, sonra uygulamayı oradan aç.',later);
+ else if(!PU){if(set)h=t('Bu tarayıcı bildirim desteklemiyor. Android’de Chrome, iPhone’da ana ekrana eklenmiş uygulama gerekir.')}
+ else if(Notification.permission==='denied')h=t('Bildirimler bu cihazda engelli. Tarayıcının site ayarlarından Lightning Racing için bildirimlere izin ver.',later);
+ else h=t('Görev gelince telefonuna haber gelsin mi?','<button class="b" data-a="bell1">Bildirimleri aç</button>'+later);
+ if(bellMsg)h+=`<p class="err" style="margin-bottom:16px">${esc(bellMsg)}</p>`}
+ $('bell').innerHTML=h}
 function draw(){const x=me();document.body.className=x?'':'in';
- if(!x){$('acc').innerHTML='';if(!$('login'))$('view').innerHTML=ready?LOGIN(0):'<p class="empty">Yükleniyor…</p>';return}
+ if(!x){$('acc').innerHTML='';$('bell').innerHTML='';if(!$('login'))$('view').innerHTML=ready?LOGIN(0):'<p class="empty">Yükleniyor…</p>';return}
  $('acc').innerHTML=`<span>${esc(x.n)}<small>${RN[x.r]}</small></span><button data-a="out">Çıkış</button>`;hero();const n=wait().length;
  $('tabs').innerHTML=[['gorev','Görevler'],['onay','Onay'],['sira','Sıralama'],['ekip','Departmanlar']].filter(([k])=>x.r!=='a'||k==='ekip'||k==='sira').map(([k,l])=>`<button data-a="tab" data-i="${k}" ${U.v===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}${k==='onay'&&n?`<em>${n}</em>`:''}</button>`).join('');
- $('view').innerHTML=V[U.v]()}
+ $('view').innerHTML=V[U.v]();bell()}
 let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2800)};
 const kb=s=>s>1e6?(s/1e6).toFixed(1)+' MB':Math.max(1,Math.round(s/1e3))+' KB';
 const close='<button type="button" class="g" data-a="close">Kapat</button>';
@@ -180,7 +200,11 @@ document.addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').clo
  if(a==='tab'){U.v=i;U.dep=null;draw();scrollTo(0,0)}
  else if(a==='dep'){U.dep=i||null;draw();scrollTo(0,0)}
  else if(a==='set'){U[b.dataset.k]=b.dataset.v;draw()}
- else if(a==='out'){db.auth.signOut().finally(()=>{S={who:null,D:{},P:[],X:[],T:[]};DEP=S.D;$('view').innerHTML='';draw();scrollTo(0,0)})}
+ else if(a==='bell0'){hide=true;try{localStorage.setItem('bell','sonra')}catch(x){}bell();toast('Departmanlar sayfasından açabilirsin')}
+ else if(a==='bell1'){bellMsg='';b.disabled=true;Notification.requestPermission().then(async p=>{if(p==='granted'){hide=false;try{localStorage.removeItem('bell')}catch(x){}await bellOn(true);toast('Açıldı, deneme bildirimi birazdan gelir')}else bell()}).catch(x=>{bellMsg='Bildirim açılamadı. Uygulamayı kapatıp tekrar dene.';bell()})}
+ else if(a==='bell2')bellOn(true).then(()=>toast('Gönderildi, birazdan gelir'),x=>toast(say(x)));
+ else if(a==='bell3'){hide=true;try{localStorage.setItem('bell','sonra')}catch(x){}bellOff().then(()=>{bell();toast('Bildirimler kapandı')})}
+ else if(a==='out'){bellOff().then(()=>db.auth.signOut()).finally(()=>{S={who:null,D:{},P:[],X:[],T:[]};DEP=S.D;$('view').innerHTML='';draw();scrollTo(0,0)})}
  else if(a==='mode'){const u=$('lu').value;$('view').innerHTML=LOGIN(i);$('lu').value=u}
  else if(a==='file')db.storage.from('files').createSignedUrl(i,120,{download:b.dataset.n}).then(({data,error})=>error?toast('Bu dosyayı açma yetkin yok ya da bağlantı koptu.'):location.href=data.signedUrl);
  else if(a==='code'){const p=open.i;run(()=>rpc('new_code',{p_id:p}),'Kod hazır').then(c=>c&&show('code',{p,c}))}
@@ -206,9 +230,10 @@ $('view').addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!
  if(e.target.dataset.n&&v('lp')!==v('l2'))return err('İki şifre aynı değil.');busy=true;b.disabled=true;err('');const pw=v('lp');
  try{if(e.target.dataset.n){const{error}=await db.functions.invoke('activate',{body:{username:u,code:v('lc'),password:pw}});if(error){let m='';try{m=(await error.context.json()).error}catch(x){}return err(m||say(error))}}
   const{error}=await db.auth.signInWithPassword({email:u+'@lightning-racing.invalid',password:pw});if(error)return err(error.status===400?'Kullanıcı adı ya da şifre yanlış.':say(error));
-  await load();const p=me();if(!p)return err('Bu hesap takımda değil.');U.v=p.r==='a'?'ekip':p.r==='b'?'onay':'gorev';U.dep=null;draw();scrollTo(0,0)}catch(x){err(say(x))}finally{busy=false;b.disabled=false}});
+  await load();const p=me();if(!p)return err('Bu hesap takımda değil.');U.v=p.r==='a'?'ekip':p.r==='b'?'onay':'gorev';U.dep=null;draw();scrollTo(0,0);bellAuto()}catch(x){err(say(x))}finally{busy=false;b.disabled=false}});
 const again=async()=>{if(!me()||busy||open||document.hidden)return;try{const o=JSON.stringify(S);await load();if(!open&&JSON.stringify(S)!==o)draw()}catch(e){}};
 document.addEventListener('visibilitychange',again);setInterval(again,60000);
-draw();load().catch(()=>toast('Bağlanılamadı, interneti kontrol et.')).finally(()=>{ready=true;if(me()?.r==='a')U.v='ekip';$('view').innerHTML='';draw()});
+draw();load().catch(()=>toast('Bağlanılamadı, interneti kontrol et.')).finally(()=>{ready=true;if(me()?.r==='a')U.v='ekip';$('view').innerHTML='';draw();bellAuto()});
+if(PU)navigator.serviceWorker.addEventListener('message',again);
 }
 </script></body></html>
