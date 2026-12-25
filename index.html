@@ -58,7 +58,7 @@ section{margin-top:22px}
 .mem{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 </style>
-<main class="w"><div id="bell"></div><div id="view"></div></main>
+<main class="w"><div id="inst"></div><div id="bell"></div><div id="view"></div></main>
 <style>
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:880px;margin:auto}
@@ -153,6 +153,8 @@ const LOGIN=n=>n?`<form id="login" data-n="1"><h2>Şifreni belirle</h2><p class=
 const IC={gorev:'<path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',onay:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',sira:'<path d="M4 20v-7h5v7M9.500 20V5h5v15M15 20v-10h5v10"/>',ekip:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/>'};
 // Bildirimler
 const PU='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,APPM=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;instD()});addEventListener('appinstalled',()=>{inst=null;instD();toast('Yüklendi, ana ekrana bak')});
+const instD=()=>{$('inst').innerHTML=inst&&!APPM?'<div class="bell"><p>Uygulamayı cihazına kur, ana ekrandan tek dokunuşla aç.</p><button class="b" data-a="inst">Uygulamayı yükle</button></div>':''};
 let sub=null,hide=false,bellMsg='';try{hide=localStorage.getItem('bell')==='sonra'}catch(e){}
 const reg=()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready);
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -200,6 +202,7 @@ document.addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').clo
  if(a==='tab'){U.v=i;U.dep=null;draw();scrollTo(0,0)}
  else if(a==='dep'){U.dep=i||null;draw();scrollTo(0,0)}
  else if(a==='set'){U[b.dataset.k]=b.dataset.v;draw()}
+ else if(a==='inst'){const i=inst;inst=null;i?.prompt();i?.userChoice.finally(instD)}
  else if(a==='bell0'){hide=true;try{localStorage.setItem('bell','sonra')}catch(x){}bell();toast('Departmanlar sayfasından açabilirsin')}
  else if(a==='bell1'){bellMsg='';b.disabled=true;Notification.requestPermission().then(async p=>{if(p==='granted'){hide=false;try{localStorage.removeItem('bell')}catch(x){}await bellOn(true);toast('Açıldı, deneme bildirimi birazdan gelir')}else bell()}).catch(x=>{bellMsg='Bildirim açılamadı. Uygulamayı kapatıp tekrar dene.';bell()})}
  else if(a==='bell2')bellOn(true).then(()=>toast('Gönderildi, birazdan gelir'),x=>toast(say(x)));
