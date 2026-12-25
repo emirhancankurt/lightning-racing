@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Lightning Racing</title><meta name="robots" content="noindex"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-title" content="Lightning">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;1,800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#141416,#f4f4f5);--mut:light-dark(#5c5c63,#a9a9b2);--line:light-dark(#dedee2,#2c2c31);--soft:light-dark(#f3f3f4,#19191c);--red:light-dark(#d90f0a,#ff4a43);--btn:#d90f0a;--yel:#fdc60b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.2;font-weight:700}h3{font-size:16px;line-height:1.35;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.w{max-width:880px;margin:auto;padding-inline:max(16px,3vw)}
+.m{color:var(--mut);font-size:14px}
+.b{background:var(--btn);color:#fff;font-weight:700;border-radius:8px;padding:10px 18px}
+.g{background:var(--soft);font-weight:600;border-radius:8px;padding:10px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#000;color:#fff}
+.top{display:flex;align-items:center;gap:12px;padding-block:10px}
+.top img{width:74px;height:48px;object-fit:contain}
+.top b{font-style:italic;font-weight:800;font-size:17px;line-height:1.1}.top b i{display:block;color:#ff2a22;font-size:13px}
+#acc{margin-left:auto;display:flex;align-items:center;gap:12px;text-align:end;font-size:14px;line-height:1.3}#acc small{display:block;font-size:13px;color:#c9c9ce}
+#acc button{border:1px solid #55555c;border-radius:8px;padding:6px 12px;font-weight:600}
+.in nav,.in #hero,.in .demo{display:none}.in .top{padding-block:26px}.in .top img{width:120px;height:78px}.in .top b{font-size:26px}.in .top b i{font-size:19px}
+#login{padding:8px 0;max-width:440px;margin:auto}
+#hero{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:center;padding-block:14px 26px}
+#hero .p{font-style:italic;font-weight:800;font-size:clamp(76px,20vw,132px);line-height:.9;color:#fff}
+#hero .n{font-size:clamp(20px,5vw,28px);font-weight:700;line-height:1.15}
+#hero .m{color:#c9c9ce}#hero strong{color:var(--yel)}
+.stripe{height:8px;background:linear-gradient(100deg,#e3140e 0 72%,var(--yel) 72.2% 84%,#fff 84.2%)}
+</style>
+<header><div class="w"><div class="top"><img src="logo.png" alt="Lightning Racing logosu"><b>Lightning<i>Racing</i></b><div id="acc"></div></div><div id="hero"></div></div><div class="stripe"></div></header>
+<style>
+main{padding-top:22px}
+.demo{font-size:14px;color:var(--mut);padding-bottom:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+section{margin-top:22px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;width:100%;text-align:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .pt{font-style:italic;font-weight:800;font-size:24px;line-height:1;text-align:end}.row .pt small{display:block;font:500 13px Montserrat,sans-serif;color:var(--mut)}
+.late{color:var(--red);font-weight:600}
+.seg{display:flex;background:var(--soft);border-radius:8px;padding:3px;width:fit-content;max-width:100%}
+.seg button{padding:8px 14px;border-radius:6px;font-weight:600;font-size:15px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lb{display:grid;grid-template-columns:52px 1fr auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.lb>b{font-style:italic;font-weight:800;font-size:30px;line-height:1}.lb.one>b,.lb.one .s{color:var(--red)}
+.lb .s{font-style:italic;font-weight:800;font-size:22px}
+.lb .t{grid-column:2/4;height:8px;background:var(--soft)}.lb .t i{display:block;height:100%;background:var(--ink)}.lb.one .t i{background:var(--btn)}
+.me h3::after{content:" (sen)";color:var(--mut)}
+.empty{padding:26px 0;color:var(--mut);max-width:52ch}
+.top3{display:grid;gap:0}
+.dep{border-bottom:1px solid var(--line)}
+.topic{padding:10px 0;border-bottom:1px solid var(--line)}
+.mem{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+</style>
+<main class="w"><div id="view"></div></main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:880px;margin:auto}
+nav button{display:grid;justify-items:center;gap:3px;padding:9px 2px 10px;font-size:13px;font-weight:600;color:var(--mut);position:relative}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav [aria-current]{color:var(--red)}
+nav em{position:absolute;top:5px;left:calc(50% + 8px);background:var(--btn);color:#fff;font:700 13px/20px Montserrat,sans-serif;min-width:20px;border-radius:10px;padding:0 5px}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(640px,100%);max-width:100%;max-height:90dvh;background:var(--bg);color:var(--ink);border-radius:16px 16px 0 0;overflow:auto}
+@media(min-width:700px){dialog{margin:auto;border-radius:16px}}
+dialog::backdrop{background:#000a}
+form{padding:20px;display:grid;gap:14px}
+form label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,textarea,form select{width:100%;min-height:46px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);padding:10px 12px;font-size:16px;font-weight:500}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.act{display:flex;flex-wrap:wrap;gap:10px}
+.kv{background:var(--soft);border-radius:8px;padding:12px 14px;display:grid;gap:4px;font-size:15px}
+.f{overflow-wrap:anywhere}.err{color:var(--red);font-weight:600}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:600;font-size:15px;width:max-content;max-width:calc(100% - 32px);z-index:9}
+#toast:empty{display:none}
+</style>
+<nav aria-label="Menü"><div id="tabs"></div></nav>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script src="supabase.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const db=supabase.createClient('https://ykrcupkyygqjzphgovki.supabase.co','sb_publishable_c6dIxkdyBtZwdhFT57ADCQ_4fDdmcln');let TP={};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const RN={a:'Uygulama yöneticisi',b:'Takım kaptanı',m:'Ana kaptan',k:'Departman kaptanı',u:'Üye'},RK={u:1,k:2,m:3,b:4,a:5};
+const LV=[0,['Kolay',10],['Orta',25],['Zor',50],['Kritik',80]],MAIN=['Operasyonel','Mekanik','Elektrik-Elektronik'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=(n,b)=>{const d=b?new Date(b+'T12:00'):new Date();d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((new Date(a+'T12:00')-new Date(b+'T12:00'))/864e5);
+const fmt=s=>new Date(s+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'short'});
+let S={who:null,D:{},P:[],X:[],T:[]},DEP=S.D,ready=false;
+async function all(q){const o=[];for(let i=0;;i+=1000){const{data,error}=await q().range(i,i+999);if(error)throw error;o.push(...data);if(data.length<1000)return o}}
+async function load(){const{data:{session}}=await db.auth.getSession();if(!session){S.who=null;return}
+ const[d,p,t]=await Promise.all([all(()=>db.from('departments').select('*').order('sort').order('id')),all(()=>db.from('people').select('*').order('name').order('id')),all(()=>db.from('tasks').select('*,task_files(path,name,size)').order('created_at').order('id'))]);
+ TP={};const D={};for(const x of d){D[x.id]=[x.main,x.name,x.about];if(x.topics?.length)TP[x.id]=x.topics}
+ const X=p.map(x=>({id:x.id,un:x.username,n:x.name,r:x.role,d:x.dept||'',g:x.main||'',in:!!x.uid,uid:x.uid,on:x.active})),w=X.find(x=>x.uid===session.user.id&&x.on);
+ S={who:w?.id||null,D,X,P:X.filter(x=>x.on),T:t.map(x=>({id:x.id,who:x.assignee,d:x.dept||'',t:x.title,note:x.note,lv:x.level,due:x.due,st:x.status,sent:x.sent_on,msg:x.msg,fb:x.feedback,pt:x.points,files:x.task_files.map(f=>({n:f.name,s:+f.size,p:f.path}))}))};DEP=S.D;if(!w)await db.auth.signOut()}
+const rpc=async(f,a)=>{const{data,error}=await db.rpc(f,a);if(error)throw error;return data};
+let U={v:'gorev',per:'h',by:'k',dep:null},open=null;
+const say=e=>e?.code==='P0001'?e.message:/fetch|network/i.test(e?.message||'')?'İnternet bağlantısı yok gibi, tekrar dene.':'Olmadı, tekrar dene.';
+const me=()=>S.P.find(p=>p.id===S.who),per=i=>S.X.find(p=>p.id===i)||{n:'Ayrılan üye',d:''};
+const pts=t=>{if(t.st==='ok'&&t.pt!=null)return t.pt;const l=Math.max(0,diff(t.sent||day(0),t.due));return Math.round(LV[t.lv][1]*(10-Math.min(5,l))/10)};
+const own=d=>{const x=me();return x.r==='a'||x.r==='b'||x.r==='m'&&DEP[d]?.[0]===x.g||x.r==='k'&&!!d&&x.d===d};
+const canGive=()=>'kmb'.includes(me().r);
+const canOk=t=>canGive()&&t.who!==S.who&&own(t.d)&&(RK[per(t.who).r]||1)<RK[me().r];
+const boss=p=>p.id!==S.who&&(me().r==='a'||own(p.d)&&RK[p.r]<RK[me().r]);
+const place=p=>DEP[p.d]?.[1]||(p.g?p.g+' ana kaptanı':RN[p.r]);
+function inPer(t){if(U.per==='a')return true;const n=day(0);if(U.per==='m')return t.sent.slice(0,7)===n.slice(0,7);
+ const w=(new Date().getDay()+6)%7;return t.sent>=day(-w)}
+function board(){const m={};for(const p of S.P)if(p.r!=='b'&&p.r!=='a')m[p.id]={id:p.id,n:p.n,d:p.d,w:place(p),s:0,c:0};
+ for(const t of S.T)if(t.st==='ok'&&m[t.who]&&inPer(t)){m[t.who].s+=pts(t);m[t.who].c++}
+ return rank(Object.values(m))}
+function rank(a){a.sort((x,y)=>y.s-x.s||y.c-x.c||x.n.localeCompare(y.n,'tr'));a.forEach((x,i)=>x.k=i&&a[i-1].s===x.s?a[i-1].k:i+1);return a}
+const wait=()=>S.T.filter(t=>t.st==='sent'&&canOk(t));
+const when=t=>{const l=diff(day(0),t.due);if(t.st==='ok')return 'Onaylandı';if(t.st==='sent')return 'Onay bekliyor';
+ return (t.st==='back'?'Geri gönderildi, ':'')+(l>0?`<span class="late">${l} gün gecikti</span>`:l===0?'Bugün son gün':'Son gün '+esc(fmt(t.due)))};
+const row=(t,who)=>`<button class="row" data-a="task" data-i="${esc(t.id)}"><span><h3>${esc(t.t)}</h3><span class="m">${who?esc(per(t.who).n)+', ':''}${when(t)}</span></span><span class="pt">${pts(t)}<small>${LV[t.lv][0]}</small></span></button>`;
+const sec=(h,l,who)=>l.length?`<section><h2>${h}</h2>${l.map(t=>row(t,who)).join('')}</section>`:'';
+function hero(){const p=me(),h=$('hero'),q=U.per;U.per='h';const b=board();U.per=q;
+ if(p.r==='a'){h.innerHTML=`<div class="p">${S.P.length-1}</div><div><p class="n">kişi takımda</p><p class="m">Kişileri, rolleri ve departmanları yönetirsin</p></div>`;return}
+ if(p.r==='b'){const n=wait().length;h.innerHTML=`<div class="p">${n}</div><div><p class="n">görev onayını bekliyor</p><p class="m">${S.T.filter(t=>t.st==='open'&&t.due<day(0)).length} görev gecikmiş</p></div>`;return}
+ const x=b.find(r=>r.id===p.id),up=b.filter(r=>r.s>x.s).pop();
+ h.innerHTML=`<div class="p">${x.s?'P'+x.k:'—'}</div><div><p class="n">Bu hafta ${x.s} puan</p><p class="m">${x.s?up?`Bir üst sıraya <strong>${up.s-x.s+1} puan</strong> kaldı`:'Haftanın lideri sensin':'İlk görevin onaylanınca sıralamaya girersin'}</p></div>`}
+const V={
+gorev(){const a=S.T.filter(t=>t.who===S.who).sort((x,y)=>x.due.localeCompare(y.due)),o=a.filter(t=>t.st==='open'||t.st==='back'),n=day(0),w=day(7);
+ return `<div class="bar"><h2>Görevlerim</h2>${canGive()?'<button class="b" data-a="new">Görev ver</button>':''}</div>`+
+ (a.length?'':`<p class="empty">${canGive()?'Sana verilmiş görev yok. Ekibine görev verebilirsin.':'Henüz görevin yok. Kaptanın görev verince burada görünür.'}</p>`)+
+ sec('Geciken',o.filter(t=>t.due<n))+sec('Bugün',o.filter(t=>t.due===n))+sec('Bu hafta',o.filter(t=>t.due>n&&t.due<=w))+sec('Sonra',o.filter(t=>t.due>w))+sec('Onay bekleyen',a.filter(t=>t.st==='sent'))+sec('Tamamlanan',a.filter(t=>t.st==='ok').reverse())+
+ (canGive()?sec('Ekibe verilenler',S.T.filter(t=>t.who!==S.who&&(t.st==='open'||t.st==='back')&&own(t.d)).sort((x,y)=>x.due.localeCompare(y.due)),1):'')},
+onay(){if(!canGive())return `<h2>Gönderdiklerim</h2>${S.T.filter(t=>t.who===S.who&&t.st==='sent').map(t=>row(t)).join('')||'<p class="empty">Onay bekleyen görevin yok.</p>'}`;
+ const l=wait();return `<h2>Onay bekleyenler</h2>${l.map(t=>row(t,1)).join('')||'<p class="empty">Hepsi tamam, bekleyen görev yok.</p>'}`},
+sira(){let b=board();if(U.by==='d'){const m={};for(const x of b){if(!DEP[x.d])continue;const d=m[x.d]??={id:x.d,n:DEP[x.d][1],d:x.d,s:0,c:0,q:0};d.s+=x.s;d.c+=x.c;d.q++}
+  b=rank(Object.values(m).map(d=>({...d,s:Math.round(d.s/d.q)})))}
+ const mx=Math.max(1,b[0]?.s||0),z=b.filter(x=>x.s);const B=(k,v,l)=>`<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${U[k]===v}">${l}</button>`;
+ return `<h2>Sıralama</h2><div class="bar" style="margin-top:12px"><div class="seg">${B('per','h','Bu hafta')+B('per','m','Bu ay')+B('per','a','Tümü')}</div><div class="seg">${B('by','k','Kişi')+B('by','d','Ekip')}</div></div>
+ ${U.by==='d'?'<p class="m">Ekiplerde kişi başı ortalama puan yarışır, kalabalık ekip avantajlı olmaz.</p>':''}
+ ${z.map(x=>`<div class="lb ${x.k===1?'one':''} ${x.id===S.who?'me':''}"><b>${x.k}</b><div><h3>${esc(x.n)}</h3><span class="m">${U.by==='k'?esc(x.w)+', ':''}${x.c} görev</span></div><span class="s">${x.s}</span><div class="t"><i style="width:${x.s/mx*100}%"></i></div></div>`).join('')||'<p class="empty">Bu dönemde onaylanmış görev yok.</p>'}
+ <details><summary>Puanlar nasıl hesaplanıyor?</summary><p class="m" style="max-width:62ch">Kolay 10, Orta 25, Zor 50, Kritik 80 puan. Geciken her gün için %10 düşer, en fazla yarıya iner. Gönderdiğin gün sayılır, onay geç gelirse puan kaybetmezsin.</p></details>`},
+ekip(){const all='ab'.includes(me().r);if(DEP[U.dep]){const d=DEP[U.dep];let g=null;return `<div class="bar"><button class="g" data-a="dep" data-i="">Tüm departmanlar</button>${all?`<button class="g" data-a="depf" data-i="${esc(U.dep)}">Departmanı düzenle</button>`:''}</div><section><p class="m">${esc(d[0])}</p><h2>${esc(d[1])}</h2><p style="max-width:62ch;margin-top:6px">${esc(d[2])}</p></section>
+ <section><div class="bar"><h2>Üyeler</h2>${own(U.dep)?'<button class="g" data-a="addm">Üye ekle</button>':''}</div>${S.P.filter(p=>p.d===U.dep).sort((a,b)=>a.r<b.r?-1:1).map(mem1).join('')||'<p class="empty">Henüz kimse yok.</p>'}</section>
+ ${sec('Görevler',S.T.filter(t=>t.d===U.dep&&t.st!=='ok'),1)}
+ ${TP[U.dep]?`<section><h2>Çalışma konuları</h2>${TP[U.dep].map(x=>{const h=x[0]&&x[0]!==g?`<h3 style="color:var(--red);margin-top:18px">${esc(g=x[0])}</h3>`:'';return h+`<div class="topic"><h3>${esc(x[1])}</h3><span class="m">${esc(x[2])}</span></div>`}).join('')}</section>`:''}`}
+ return `<div class="bar"><h2>Takım</h2>${all?'<span class="act"><button class="g" data-a="addm">Kişi ekle</button><button class="g" data-a="depf">Departman ekle</button></span>':''}</div>${S.P.filter(p=>p.r==='b').map(mem1).join('')}`+
+ MAIN.map(m=>`<section><h2>${m}</h2>${S.P.filter(p=>p.r==='m'&&p.g===m).map(mem1).join('')}${Object.entries(DEP).filter(([,d])=>d[0]===m).map(([k,d])=>{const c=S.P.filter(p=>p.d===k),kp=c.find(p=>p.r==='k');return `<button class="row" data-a="dep" data-i="${esc(k)}"><span><h3>${esc(d[1])}</h3><span class="m">${kp?'Kaptan: '+esc(kp.n):'Kaptanı yok'}</span></span><span class="pt">${c.length}<small>kişi</small></span></button>`}).join('')}</section>`).join('')}};
+const mem1=p=>`<div class="mem"><span><h3>${esc(p.n)}</h3><span class="m">${RN[p.r]}, ${esc(p.un)}${p.in?'':', henüz girmedi'}</span></span>${boss(p)?`<button class="g" data-a="person" data-i="${esc(p.id)}">Düzenle</button>`:''}</div>`;
+const LOGIN=n=>n?`<form id="login" data-n="1"><h2>Şifreni belirle</h2><p class="m">Kaptanından aldığın tek kullanımlık kodla şifreni kendin koyarsın.</p><label for="lu">Kullanıcı adı<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="lc">Kod<input id="lc" autocomplete="off" autocapitalize="characters" required></label><label for="lp">Yeni şifre (en az 8 karakter)<input id="lp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label><label for="l2">Yeni şifre tekrar<input id="l2" type="password" autocomplete="new-password" required></label><p class="err" id="le"></p><button class="b">Kaydet ve gir</button><button type="button" class="g" data-a="mode" data-i="">Şifrem var</button></form>`
+:`<form id="login"><h2>Giriş yap</h2><label for="lu">Kullanıcı adı<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="lp">Şifre<input id="lp" type="password" autocomplete="current-password" required></label><p class="err" id="le"></p><button class="b">Giriş yap</button><button type="button" class="g" data-a="mode" data-i="1">İlk girişim ya da şifremi unuttum</button></form>`;
+const IC={gorev:'<path d="M9 6h11M9 12h11M9 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',onay:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',sira:'<path d="M4 20v-7h5v7M9.500 20V5h5v15M15 20v-10h5v10"/>',ekip:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/>'};
+function draw(){const x=me();document.body.className=x?'':'in';
+ if(!x){$('acc').innerHTML='';if(!$('login'))$('view').innerHTML=ready?LOGIN(0):'<p class="empty">Yükleniyor…</p>';return}
+ $('acc').innerHTML=`<span>${esc(x.n)}<small>${RN[x.r]}</small></span><button data-a="out">Çıkış</button>`;hero();const n=wait().length;
+ $('tabs').innerHTML=[['gorev','Görevler'],['onay','Onay'],['sira','Sıralama'],['ekip','Departmanlar']].filter(([k])=>x.r!=='a'||k==='ekip'||k==='sira').map(([k,l])=>`<button data-a="tab" data-i="${k}" ${U.v===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}${k==='onay'&&n?`<em>${n}</em>`:''}</button>`).join('');
+ $('view').innerHTML=V[U.v]()}
+let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2800)};
+const kb=s=>s>1e6?(s/1e6).toFixed(1)+' MB':Math.max(1,Math.round(s/1e3))+' KB';
+const close='<button type="button" class="g" data-a="close">Kapat</button>';
+const opt=(l,v)=>l.map(([k,n])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(n)}</option>`).join('');
+function show(k,i){open={k,i};let h='';
+ if(k==='task'){const t=S.T.find(x=>x.id===i);if(!t)return;const mine=t.who===S.who&&(t.st==='open'||t.st==='back'),l=Math.max(0,diff(t.sent||day(0),t.due));
+  h=`<form data-f="task"><h2>${esc(t.t)}</h2>${t.note?`<p>${esc(t.note)}</p>`:''}<div class="kv"><span>${esc(per(t.who).n)}, ${esc(place(per(t.who)))}</span><span>${when(t)}</span><span>${LV[t.lv][0]} görev: ${pts(t)} puan${l?` (gecikme yüzünden ${LV[t.lv][1]} yerine)`:''}</span></div>
+  ${t.fb?`<p><b>Düzeltme notu:</b> ${esc(t.fb)}</p>`:''}
+  ${t.files.length?`<div>${t.files.map(f=>`<button type="button" class="row f" data-a="file" data-i="${esc(f.p)}" data-n="${esc(f.n)}"><span>${esc(f.n)}</span><span class="m">${kb(f.s)}, indir</span></button>`).join('')}${t.msg?`<p class="m">${esc(t.msg)}</p>`:''}</div>`:''}
+  ${mine?`<label for="fl">Dosyalar (her tür olur)<input id="fl" type="file" multiple></label><p class="m">Dosya başına en fazla 50 MB.</p><label for="ms">Not (isteğe bağlı)<textarea id="ms"></textarea></label><p class="err" id="er"></p><div class="act"><button class="b">Bitirdim, onaya gönder</button>${close}</div>`:
+  t.st==='sent'&&canOk(t)?`<label for="fb">Eksik varsa düzeltme notu<textarea id="fb"></textarea></label><p class="err" id="er"></p><div class="act"><button class="b">Onayla, ${pts(t)} puan ver</button><button type="button" class="g" data-a="back">Geri gönder</button>${close}</div>`:
+  `<div class="act">${close}${canGive()&&t.st!=='ok'&&t.who!==S.who&&own(t.d)?'<button type="button" class="g" data-a="del">Görevi sil</button>':''}</div>`}</form>`}
+ if(k==='new'){const p=S.P.filter(p=>p.r!=='a'&&(p.id===S.who?p.r==='k':RK[p.r]<RK[me().r]&&(own(p.d))));
+  h=`<form data-f="new"><h2>Görev ver</h2><label for="nt">Görev<input id="nt" required maxlength="120"></label><label for="nn">Açıklama<textarea id="nn"></textarea></label><label for="nw">Kime<select id="nw">${opt(p.map(x=>[x.id,x.n+' ('+place(x)+')']))}</select></label><div class="two"><label for="nd">Son gün<input id="nd" type="date" required value="${day(7)}"></label><label for="nl">Zorluk<select id="nl">${opt([1,2,3,4].map(i=>[i,LV[i].join(', ')+' puan']),2)}</select></label></div><label for="nr">Tekrar<select id="nr">${opt([['0','Tek sefer'],['1','Her gün (7 gün)'],['7','Her hafta (4 hafta)']])}</select></label><div class="act"><button class="b">Görevi ver</button>${close}</div></form>`}
+ if(k==='addm'||k==='person'){const p=S.P.find(x=>x.id===i)||{n:'',un:'',r:'u',d:U.dep||'sp'},r=me().r,rs=Object.entries(RN).filter(([q])=>q!=='a'&&(r==='a'||RK[q]<RK[r]));
+  h=`<form data-f="person"><h2>${i?'Kişiyi düzenle':'Kişi ekle'}</h2><label for="pn">Ad<input id="pn" required maxlength="40" value="${esc(p.n)}"></label><label for="pu">Kullanıcı adı<input id="pu" maxlength="30" autocapitalize="none" autocomplete="off" placeholder="Boş bırakırsan addan oluşur" value="${esc(p.un)}" ${p.in?'readonly':''}></label>${rs.length>1?`<label for="pr">Rol<select id="pr">${opt(rs,p.r)}</select></label><label for="pd">Departman (ana kaptanda bölümü bundan alınır)<select id="pd">${opt(Object.entries(DEP).filter(([a])=>own(a)).map(([a,b])=>[a,b[1]+' ('+b[0]+')']),p.d||Object.keys(DEP).find(a=>DEP[a][0]===p.g))}</select></label>`:''}<p class="err" id="er"></p><div class="act"><button class="b">Kaydet</button>${close}${i?'<button type="button" class="g" data-a="code">Giriş kodu ver</button><button type="button" class="g" data-a="delp">Takımdan çıkar</button>':''}</div></form>`}
+ if(k==='depf'){const d=DEP[i]||['Mekanik','',''];h=`<form data-f="depf"><h2>${i?'Departmanı düzenle':'Departman ekle'}</h2><label for="dn">Ad<input id="dn" required maxlength="60" value="${esc(d[1])}"></label><label for="dm">Ana bölüm<select id="dm">${opt(MAIN.map(m=>[m,m]),d[0])}</select></label><label for="dt">Ne yapar?<textarea id="dt">${esc(d[2])}</textarea></label><div class="act"><button class="b">Kaydet</button>${close}</div></form>`}
+ if(k==='code'){const p=per(i.p);h=`<form data-f="code"><h2>${esc(p.n)} için giriş kodu</h2><div class="kv"><span>Kullanıcı adı: <b>${esc(p.un)}</b></span><span>Kod: <b style="font-size:24px">${esc(i.c)}</b></span></div><p class="m">Sadece ${esc(p.n)} ile paylaş. Tek kullanımlık, 7 gün geçerli. Bu pencere kapanınca tekrar görünmez, gerekirse yenisini verirsin.</p><div class="act"><button class="b">Kopyala</button>${close}</div></form>`}
+ $('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()}
+let busy=false;
+async function run(f,m){if(busy)return;busy=true;document.querySelectorAll('#dlg button').forEach(b=>b.disabled=true);try{const r=await f();try{await load()}catch(e){}$('dlg').close();draw();toast(typeof m==='function'?m(r):m);return r}catch(e){const t=say(e);if($('er'))$('er').textContent=t;else toast(t)}finally{busy=false;document.querySelectorAll('#dlg button').forEach(b=>b.disabled=false)}}
+document.addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').close();const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i,t=open&&S.T.find(x=>x.id===open.i);
+ if(a==='tab'){U.v=i;U.dep=null;draw();scrollTo(0,0)}
+ else if(a==='dep'){U.dep=i||null;draw();scrollTo(0,0)}
+ else if(a==='set'){U[b.dataset.k]=b.dataset.v;draw()}
+ else if(a==='out'){db.auth.signOut().finally(()=>{S={who:null,D:{},P:[],X:[],T:[]};DEP=S.D;$('view').innerHTML='';draw();scrollTo(0,0)})}
+ else if(a==='mode'){const u=$('lu').value;$('view').innerHTML=LOGIN(i);$('lu').value=u}
+ else if(a==='file')db.storage.from('files').createSignedUrl(i,120,{download:b.dataset.n}).then(({data,error})=>error?toast('Bu dosyayı açma yetkin yok ya da bağlantı koptu.'):location.href=data.signedUrl);
+ else if(a==='code'){const p=open.i;run(()=>rpc('new_code',{p_id:p}),'Kod hazır').then(c=>c&&show('code',{p,c}))}
+ else if(a==='close')$('dlg').close();
+ else if(a==='back'){const f=$('fb').value.trim();if(!f)return $('er').textContent='Neyin eksik olduğunu yaz.';run(()=>rpc('review_task',{p_id:t.id,p_ok:false,p_feedback:f}),'Geri gönderildi')}
+ else if(a==='del'||a==='delp'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Emin misin? Tekrar bas';return}
+  if(a==='del')run(async()=>{if(t.files.length)await db.storage.from('files').remove(t.files.map(f=>f.p));await rpc('delete_task',{p_id:t.id})},'Görev silindi');else run(()=>rpc('remove_person',{p_id:open.i}),'Takımdan çıkarıldı')}
+ else show(a,i)});
+$('dlg').addEventListener('close',()=>open=null);
+$('dlg').addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f,v=i=>$(i)?.value.trim();
+ if(f==='code'){navigator.clipboard.writeText(`Kullanıcı adı: ${per(open.i.p).un}\nKod: ${open.i.c}\n${location.href.split('#')[0]}`).then(()=>toast('Kopyalandı'),()=>toast('Kopyalanamadı, elle yaz'));return}
+ if(f==='task'){const t=S.T.find(x=>x.id===open.i);if(t.st==='sent')return run(()=>rpc('review_task',{p_id:t.id,p_ok:true,p_feedback:''}),r=>`Onaylandı, ${r} puan verildi`);
+  const fs=[...$('fl').files],m=v('ms');if(!fs.length&&!m)return $('er').textContent='Bir dosya ekle ya da ne yaptığını yaz.';
+  if(fs.length>20)return $('er').textContent='En fazla 20 dosya seç.';const big=fs.find(x=>x.size>52428800);if(big)return $('er').textContent=big.name+' 50 MB sınırını aşıyor.';
+  return run(async()=>{const up=[],k=db.storage.from('files');try{for(const x of fs){$('er').textContent=`Yükleniyor: ${up.length+1}/${fs.length}`;const e=(x.name.match(/\.[a-z0-9]{1,8}$/i)||[''])[0],p=t.id+'/'+crypto.randomUUID()+e,{error}=await k.upload(p,x,{contentType:x.type||'application/octet-stream'});if(error)throw error;up.push({path:p,name:x.name,size:x.size})}
+   if(t.files.length)await k.remove(t.files.map(f=>f.p));await rpc('submit_task',{p_id:t.id,p_msg:m,p_files:up})}catch(e){if(up.length)k.remove(up.map(f=>f.path));throw e}},'Onaya gönderildi')}
+ if(f==='new'){if(!v('nt')||!v('nw'))return;return run(()=>rpc('give_task',{p_to:v('nw'),p_title:v('nt'),p_note:v('nn'),p_level:+v('nl'),p_due:v('nd'),p_every:+v('nr')}),n=>n>1?n+' görev verildi':'Görev verildi')}
+ if(f==='person'){if(!v('pn'))return;const sl=x=>x.toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>'cgiosu'['çğıöşü'.indexOf(c)]).replace(/[^a-z0-9]/g,'');
+  const un=sl(v('pu')||v('pn'));if(!un)return $('er').textContent='Kullanıcı adı yaz.';
+  return run(()=>rpc('save_person',{p_id:open.i||null,p_name:v('pn'),p_username:un,p_role:v('pr')||'u',p_dept:v('pd')||U.dep||me().d}),'Kaydedildi, kullanıcı adı: '+un)}
+ if(f==='depf'){if(!v('dn'))return;return run(()=>rpc('save_dept',{p_id:open.i||null,p_main:v('dm'),p_name:v('dn'),p_about:v('dt')}),'Kaydedildi')}});
+$('view').addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!=='login'||busy)return;const v=i=>$(i).value,u=v('lu').trim().toLowerCase(),err=t=>{if($('le'))$('le').textContent=t},b=e.target.querySelector('.b');
+ if(e.target.dataset.n&&v('lp')!==v('l2'))return err('İki şifre aynı değil.');busy=true;b.disabled=true;err('');const pw=v('lp');
+ try{if(e.target.dataset.n){const{error}=await db.functions.invoke('activate',{body:{username:u,code:v('lc'),password:pw}});if(error){let m='';try{m=(await error.context.json()).error}catch(x){}return err(m||say(error))}}
+  const{error}=await db.auth.signInWithPassword({email:u+'@lightning-racing.invalid',password:pw});if(error)return err(error.status===400?'Kullanıcı adı ya da şifre yanlış.':say(error));
+  await load();const p=me();if(!p)return err('Bu hesap takımda değil.');U.v=p.r==='a'?'ekip':p.r==='b'?'onay':'gorev';U.dep=null;draw();scrollTo(0,0)}catch(x){err(say(x))}finally{busy=false;b.disabled=false}});
+const again=async()=>{if(!me()||busy||open||document.hidden)return;try{const o=JSON.stringify(S);await load();if(!open&&JSON.stringify(S)!==o)draw()}catch(e){}};
+document.addEventListener('visibilitychange',again);setInterval(again,60000);
+draw();load().catch(()=>toast('Bağlanılamadı, interneti kontrol et.')).finally(()=>{ready=true;if(me()?.r==='a')U.v='ekip';$('view').innerHTML='';draw()});
+}
+</script></body></html>
