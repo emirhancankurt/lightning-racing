@@ -56,7 +56,7 @@ button{cursor:pointer;min-height:44px;border:0;background:none}
 window.intro=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;stop();void d.offsetWidth;d.className='';t=setTimeout(stop,3400)};
 d.addEventListener('click',stop);addEventListener('keydown',stop);
 // Her girişte oynar. Kılavuzdan dönünce, açık bir pencere varken (dosya seçerken) ya da 5 saniyeden kısa çıkışlarda oynamaz.
-if(!document.referrer.startsWith(location.origin))intro();
+if(!document.referrer.startsWith(location.origin)&&!location.search.includes('g='))intro();
 let h=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)h=Date.now();else if(h&&Date.now()-h>5000&&!document.querySelector('dialog[open]'))intro()})}
 </script>
 <style>
@@ -119,6 +119,16 @@ textarea{min-height:84px;resize:vertical}
 #toast:empty{display:none}
 </style>
 <nav aria-label="Menü"><div id="tabs"></div></nav>
+<style>
+#fly{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top,0px));left:50%;width:min(520px,calc(100% - 24px));transform:translateX(-50%);display:none}
+#fly.on{display:block}#fly button{position:relative;display:block;width:100%;background:#26262b;border:2px solid #4a4a52;color:#fff;text-align:start;padding:14px 18px 18px 98px;border-radius:12px;overflow:hidden;box-shadow:0 10px 34px #000a;animation:fin .55s cubic-bezier(.2,1.3,.4,1) both,fout .35s 5.6s ease-in forwards}
+#fly .ic{position:absolute;left:0;top:0;bottom:0;width:84px;background:#e3140e;clip-path:polygon(0 0,100% 0,78% 100%,0 100%);display:grid;place-content:center;padding-inline-end:14px}#fly .ic svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round;animation:fspin .7s .25s cubic-bezier(.2,.9,.3,1) both}
+#fly[data-k=ok] .ic{background:#fdc60b}#fly[data-k=ok] .ic svg{stroke:#000}#fly[data-k=back] .ic{background:#fff}#fly[data-k=back] .ic svg{stroke:#e3140e}
+#fly b{display:block;font-style:italic;font-weight:800;font-size:18px;line-height:1.2}#fly span{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#fly em{position:absolute;left:0;bottom:0;height:5px;width:100%;background:linear-gradient(90deg,#e3140e 70%,#fdc60b 70% 86%,#fff 86%);transform-origin:left;animation:fbar 5.4s .3s linear both}
+#fly u{position:absolute;top:-20%;height:140%;width:46px;left:-20%;background:#fff5;transform:skewX(-22deg);animation:fsh .7s .35s ease-out both}
+@keyframes fin{from{transform:translateX(-120vw) skewX(-14deg)}}@keyframes fout{to{transform:translateX(120vw) skewX(-14deg)}}@keyframes fspin{from{transform:rotate(-220deg) scale(.3)}}@keyframes fbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}@keyframes fsh{to{left:125%}}
+</style><div id="fly" role="status"></div>
 <dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script src="supabase.js"></script>
 <script>
@@ -248,6 +258,7 @@ document.addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').clo
  else if(a==='tab'){U.v=i;U.dep=null;draw();scrollTo(0,0)}
  else if(a==='dep'){U.dep=i||null;draw();scrollTo(0,0)}
  else if(a==='set'){U[b.dataset.k]=b.dataset.v;draw()}
+ else if(a==='fly'){if(i)goTask(i);else $('fly').className=''}
  else if(a==='inst'){const i=inst;inst=null;i?.prompt();i?.userChoice.finally(instD)}
  else if(a==='bell0'){hide=true;try{localStorage.setItem('bell','sonra')}catch(x){}bell();toast('⟦Departmanlar sayfasından açabilirsin⟧')}
  else if(a==='bell1'){bellMsg='';b.disabled=true;Notification.requestPermission().then(async p=>{if(p==='granted'){hide=false;try{localStorage.removeItem('bell')}catch(x){}await bellOn(true);toast('⟦Açıldı, deneme bildirimi birazdan gelir⟧')}else bell()}).catch(x=>{bellMsg='⟦Bildirim açılamadı. Uygulamayı kapatıp tekrar dene.⟧';bell()})}
@@ -283,8 +294,13 @@ $('view').addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!
 const again=async()=>{if(!me()||busy||open||document.hidden)return;try{const o=JSON.stringify(S);await load();if(!open&&JSON.stringify(S)!==o)draw()}catch(e){}};
 $('lg').addEventListener('click',()=>self.intro?.());
 document.addEventListener('visibilitychange',again);setInterval(again,60000);
-draw();load().catch(()=>toast('⟦Bağlanılamadı, interneti kontrol et.⟧')).finally(()=>{ready=true;if(me()?.r==='a')U.v='ekip';$('view').ui='';draw();bellAuto()});
+draw();load().catch(()=>toast('⟦Bağlanılamadı, interneti kontrol et.⟧')).finally(()=>{ready=true;if(me()?.r==='a')U.v='ekip';$('view').ui='';draw();bellAuto();const g=new URLSearchParams(location.search).get('g');if(g){history.replaceState(null,'',location.pathname);if(me())goTask(g)}});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
-if(PU)navigator.serviceWorker.addEventListener('message',again);
+// Uygulama açıkken gelen bildirim: ekrana inen şerit
+const FI={new:'<path d="M5 21V4h14l-3 4.500L19 13H5"/>',ok:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v4M8 21h8"/>',back:'<path d="M4 9h10a5 5 0 0 1 0 10H8M8 5L4 9l4 4"/>',sent:'<rect x="8" y="2" width="8" height="20" rx="4"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="17" r="1"/>',test:'<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>'};
+let ft;function fly(p){const f=$('fly');clearTimeout(ft);f.className='';f.dataset.k=p.k||'new';f.innerHTML=`<button data-a="fly" data-i="${esc(p.task||'')}"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${FI[p.k]||FI.new}</svg></i><b>${esc(String(p.t||'').replace(/^[^\p{L}\d]+/u,''))}</b><span>${esc(p.b)}</span><u></u><em></em></button>`;void f.offsetWidth;f.className='on';ft=setTimeout(()=>f.className='',6000)}
+async function goTask(id){$('fly').className='';if(!me()||busy)return;try{await load()}catch(e){}if(!me()||!S.T.some(t=>t.id===id))return;U.v=me().r==='a'?'ekip':S.T.find(t=>t.id===id).who===S.who?'gorev':'onay';U.dep=null;draw();show('task',id)}
+if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.push){if(!document.hidden)fly(d.push);again()}else if(d.task)goTask(d.task)});
+const clr=()=>{if(!document.hidden)navigator.clearAppBadge?.().catch(()=>{})};clr();document.addEventListener('visibilitychange',clr);
 }
 </script></body></html>
